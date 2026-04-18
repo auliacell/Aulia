@@ -1,0 +1,83 @@
+@extends('layouts.app')
+
+@section('title', 'Edit Reward')
+
+@push('styles')
+<style>
+    textarea {
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+        outline: none;
+        font-family: inherit;
+        font-size: 14px;
+        resize: vertical;
+    }
+    textarea:focus { border-color: var(--primary); }
+    input[type="file"] {
+        padding: 10px;
+        background: #f8fafc;
+        border: 1px dashed #cbd5e1;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+</style>
+@endpush
+
+@section('content')
+<div class="main-header" style="flex-direction: column; align-items: flex-start;">
+    <h1>Edit Data Reward</h1>
+    <p>Perbarui informasi hadiah dan stok penukaran.</p>
+</div>
+
+<div class="card card-form">
+        <form action="{{ route('rewards.update', $reward) }}" method="POST" enctype="multipart/form-data">
+            @csrf @method('PUT')
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>Nama Hadiah <span style="color: #ef4444;">*</span></label>
+                    <input type="text" name="name" value="{{ old('name', $reward->name) }}" required>
+                </div>
+
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>Deskripsi Hadiah</label>
+                    <textarea name="description" rows="3" placeholder="Jelaskan detail hadiah ini...">{{ old('description', $reward->description) }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Poin Dibutuhkan <span style="color: #ef4444;">*</span></label>
+                    <input type="number" name="points_required" value="{{ old('points_required', $reward->points_required) }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Stok Tersedia <span style="color: #ef4444;">*</span></label>
+                    <input type="number" name="stock" value="{{ old('stock', $reward->stock) }}" required>
+                </div>
+
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>Foto Hadiah</label>
+                    @if($reward->image)
+                        <div style="margin-bottom: 15px; position: relative; width: 120px;">
+                            <img src="{{ asset('storage/' . $reward->image) }}" style="width: 120px; height: 120px; object-fit: cover; border-radius: 12px; border: 1px solid #e2e8f0;">
+                            <div style="position: absolute; top: -5px; right: -5px; background: var(--secondary); color: var(--dark); padding: 4px; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border: 2px solid white;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                        </div>
+                    @endif
+                    <input type="file" name="image" accept="image/*" style="width: 100%;">
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; display: flex; gap: 12px; border-top: 1px solid #f1f5f9; padding-top: 30px;">
+                <button type="submit" class="btn btn-primary" style="padding: 12px 24px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                    Perbarui Reward
+                </button>
+                <a href="{{ route('rewards.index') }}" class="btn btn-secondary" style="padding: 12px 24px;">Batalkan</a>
+            </div>
+        </form>
+    </div>
+</div>
+@endsection
